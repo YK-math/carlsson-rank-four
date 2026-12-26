@@ -16,7 +16,7 @@ project:
 
 classification:
   arxiv: [math.AC, math.AT]
-  msc2020: [13D02, 55M35, 13D25]
+  msc2020: [13D02, 55M35, 57S17]
 
 sources:
   - title: >-
