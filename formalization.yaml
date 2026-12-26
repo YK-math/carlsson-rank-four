@@ -1,0 +1,97 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "The algebraic Carlsson conjecture in rank four at odd primes"
+  description: >-
+    Let k be a field of odd characteristic p. A bounded complex of finitely generated free modules over the
+    group algebra of (Z/p)^4 with nonzero homology has total homology of dimension at least 16 over k.
+  authors:
+    - name: "Yoshitsugu Kojima"
+      github: "YK-math"
+      orcid: "0009-0001-7629-4055"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Yoshitsugu Kojima"
+
+classification:
+  arxiv: [math.AC, math.AT]
+  msc2020: [13D02, 55M35, 13D25]
+
+sources:
+  - title: >-
+      The Mod-p Toral Rank Conjecture and Carlsson's Conjecture in Rank Four
+    authors:
+      - "Qian Peng"
+      - "Peiwei Wu"
+    type: preprint
+    location: "https://github.com/zxcipo753/carlsson-conjecture-mod-p-toral-rank-four"
+    relationship: independently-proves
+    note: >-
+      Version 1.0.0 of 12 December 2026 has priority for the bound 16 in rank four at odd primes. Its
+      Theorem C is stated for free actions on finite CW complexes. The theorem here is about algebraic
+      complexes. The Lean proof follows a separate AI-generated note that does not cite the preprint. The
+      preprint itself is not formalized.
+    author_endorsement: not-contacted
+  - title: >-
+      Examples of finite free complexes of small rank and small homology
+    authors:
+      - "Srikanth B. Iyengar"
+      - "Mark E. Walker"
+    id: "doi:10.4310/ACTA.2018.v221.n1.a4"
+    type: paper
+    location: "https://doi.org/10.4310/ACTA.2018.v221.n1.a4"
+    relationship: background
+    note: >-
+      Counterexamples to the algebraic form of the conjecture at odd primes in every rank at least 8.
+      They are not formalized.
+    author_endorsement: not-contacted
+
+status:
+  scope: >-
+    The algebraic statement in rank four is proved for every field of odd characteristic p. The consequence
+    for free actions of (Z/p)^4 on finite CW complexes is not formalized. The case p = 2 and other ranks are
+    not treated.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+
+automation:
+  methods:
+    - method: agent
+      models: ["Astra 6.3"]
+      framework: "Astra"
+      tool_setup: "AI-generated theorem and informal proof"
+    - method: agent
+      models: ["Claude Opus 5.6"]
+      framework: "Claude Code"
+      tool_setup: >-
+        Reorganization of the proof; Lean definitions, statements, and proofs; literature check;
+        preparation of the Challenge, Solution, and metadata files
+  notes: >-
+    The theorem, the proofs, the Lean code, and this documentation were produced primarily by AI systems
+    at the request of the maintainer. No human expert has checked them.
+
+fidelity:
+  divergences: >-
+    The group (Z/p)^4 is written as Multiplicative (Fin 4 -> ZMod p). Complexes are indexed by all integers,
+    and boundedness means that only finitely many terms are nonzero. The homology is a vector space over k
+    by restriction of scalars along k -> k[E].
+
+review:
+  status: agent-reviewed
+  reviewers:
+    - "Claude (AI system)"
+  notes: >-
+    An AI system compared the formal statement with the algebraic form of the conjecture. No human expert has
+    reviewed the work, and it has not been peer reviewed.
+
+alignment:
+  namespace: CarlssonFour
+  statements:
+    - source: "Total homology of dimension at least 16 for bounded finite free complexes over k[(Z/p)^4], p odd"
+      lean: CarlssonFour.sixteen_le_total_homology
+      module: Solution
+      status: proved
+
+acknowledgements: "Lean, Mathlib, and the Palomar submission template."
